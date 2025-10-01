@@ -1,0 +1,130 @@
+:root{
+  --bg1: #0f1724;
+  --bg2: #071234;
+  --accent: #7ee787;
+  --muted: #9aa9bf;
+}
+html,body{
+  height:100%;
+  margin:0;
+  font-family: Inter, ui-sans-serif, system-ui;
+  background: linear-gradient(180deg,var(--bg1),var(--bg2));
+  color: #e6eef8;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.app {
+  width:100%;
+  max-width:900px;
+  background: rgba(255,255,255,0.02);
+  border-radius:12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+  padding:18px;
+}
+
+header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+h1 { margin:0; font-size:20px; }
+.controls { display:flex; gap:8px; align-items:center; }
+
+/* Start screen */
+#start-screen {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:14px;
+}
+#start-screen .left { display:flex; gap:12px; }
+
+/* Buttons */
+.btn {
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.08);
+  padding:8px 12px;
+  border-radius:8px;
+  cursor:pointer;
+  color:inherit;
+  font-weight:600;
+}
+.btn.primary {
+  background: linear-gradient(90deg,#0ea5a4,#7ee787);
+  color:#042028;
+  border:none;
+}
+.btn.ghost { background:transparent; }
+
+/* Game area */
+#game-screen { display:none; margin-top:14px; }
+.hud { display:flex; justify-content:space-between; margin-bottom:8px; }
+.stat {
+  background: rgba(255,255,255,0.02);
+  padding:8px 12px;
+  border-radius:10px;
+  font-size:14px;
+  color:var(--muted);
+  min-width:90px;
+  text-align:center;
+}
+#game-area {
+  background: rgba(255,255,255,0.02);
+  height: 420px;
+  border-radius:10px;
+  position:relative;
+  overflow:hidden;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+.falling-word {
+  position:absolute;
+  top: -40px;
+  padding:6px 10px;
+  border-radius:7px;
+  white-space:nowrap;
+  font-weight:700;
+  user-select:none;
+  background: rgba(255,255,255,0.03);
+  color: #dffcf0;
+  font-size:16px;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+}
+
+/* Input */
+#input-bar { display:flex; gap:8px; margin-top:10px; }
+#input-box {
+  flex:1;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.05);
+  background: rgba(0,0,0,0.25);
+  color:inherit;
+  font-size:16px;
+}
+#input-box:disabled { opacity:0.4; }
+
+/* Overlays */
+.overlay {
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: rgba(2,6,23,0.6);
+  z-index:20;
+  flex-direction:column;
+  gap:10px;
+}
+.small { color:var(--muted); font-size:14px; }
+
+footer { margin-top:10px; display:flex; justify-content:space-between; color:var(--muted); font-size:13px; }
+
+@media (max-width:600px){
+  .stat { min-width:70px; font-size:13px; }
+  #game-area { height:340px; }
+  .falling-word { font-size:15px; }
+}

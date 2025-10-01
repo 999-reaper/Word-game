@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Typing Fall — Typing Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" role="application" aria-label="Typing fall game">
+    <header>
+      <div>
+        <h1>Typing Fall</h1>
+        <div class="small">Type the falling words before they hit the bottom. Score points and survive!</div>
+      </div>
+
+      <div class="controls">
+        <div class="small">High score: <span id="high-score">0</span></div>
+        <button id="start-button" class="btn primary">Start</button>
+      </div>
+    </header>
+
+    <div id="start-screen">
+      <div class="left">
+        <div>
+          <label class="small">Difficulty</label><br/>
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="normal" selected>Normal</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+        <div>
+          <label class="small">Lives</label><br/>
+          <select id="lives-select">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3" selected>3</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="right small">
+        Tip: match words exactly (case-insensitive). Focus the input with click or press Start.
+      </div>
+    </div>
+
+    <div id="game-screen" aria-live="polite">
+      <div class="hud">
+        <div class="left">
+          <div class="stat">Score: <span id="score">0</span></div>
+          <div class="stat">Lives: <span id="lives">3</span></div>
+          <div class="stat">Level: <span id="level">1</span></div>
+        </div>
+        <div class="right">
+          <button id="pause-button" class="btn">Pause</button>
+          <button id="restart-button" class="btn ghost">Restart</button>
+        </div>
+      </div>
+
+      <div id="game-area" tabindex="0"></div>
+
+      <div id="input-bar">
+        <input id="input-box" type="text" placeholder="Type a word and press Enter" autocomplete="off" disabled />
+        <button id="clear-button" class="btn">Clear</button>
+      </div>
+
+      <div id="game-over-overlay" class="overlay" style="display:none;">
+        <h2>Game Over</h2>
+        <div class="small">Final score: <strong id="final-score">0</strong></div>
+        <div class="small">High score: <strong id="final-high">0</strong></div>
+        <div style="margin-top:8px;">
+          <button id="go-restart" class="btn primary">Play Again</button>
+        </div>
+      </div>
+
+      <div id="pause-overlay" class="overlay" style="display:none;">
+        <h2>Paused</h2>
+        <div class="small">Press Resume to continue.</div>
+        <div style="margin-top:8px;">
+          <button id="resume-button" class="btn primary">Resume</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="small">Words powered locally — no internet needed.</div>
+      <div class="small">Made for practice & fun</div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
